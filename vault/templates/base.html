@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% include "_nav.html" %}
+  <main>
+    {% include "_flash.html" %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "_footer.html" %}
+</body>
+</html>

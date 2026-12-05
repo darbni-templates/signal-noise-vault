@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Staff - {{ site_name }}{% endblock %}
+{% block content %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if story %}
+<h1>{{ story.headline }}</h1>
+<p>{{ story.section_name }}, {{ story.author_name }}, {{ story.status }}</p>
+<p class="note"><strong>Desk note:</strong> {{ note or "none" }}</p>
+<h2>Correct this story</h2>
+<form method="post" action="{{ url_for('staff.correct', article_id=story.id) }}">
+  <textarea name="body" rows="12" cols="80">{{ story.body }}</textarea>
+  <label>What changed <input name="note"></label>
+  <button>Save the correction</button>
+</form>
+<h2>Corrections</h2>
+<ul>{% for item in corrections %}<li>{{ item.created_at }} UTC: {{ item.note }}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

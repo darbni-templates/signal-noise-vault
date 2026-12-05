@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Search - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Search the archive</h1>
+<form action="{{ url_for('public.search') }}">
+  <input type="search" name="q" value="{{ q }}" aria-label="Search words">
+  <button>Search</button>
+</form>
+{% if q %}
+<p class="count">{{ page.total }} results for {{ q }}</p>
+{% if hint %}<p class="hint">Did you mean <a href="?q={{ hint | urlencode }}">{{ hint }}</a>?</p>{% endif %}
+<ol class="results">
+  {% for story in stories %}{% include "_snippet.html" %}{% endfor %}
+</ol>
+{% set query_prefix = "q=" ~ q | urlencode ~ "&" %}
+{% include "_pager.html" %}
+{% endif %}
+{% endblock %}

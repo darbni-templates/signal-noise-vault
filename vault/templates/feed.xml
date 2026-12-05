@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Harbour Ledger: {{ section.name }}</title>
+  <link>{{ base }}/sections/{{ section.slug }}</link>
+  <description>The newest {{ section.name }} stories from Harbour Ledger.</description>
+{% for item in items %}  <item>
+    <title>{{ item.title }}</title>
+    <link>{{ base }}/articles/{{ item.id }}</link>
+    <guid>{{ base }}/articles/{{ item.id }}</guid>
+    <author>{{ item.author }}</author>
+    <pubDate>{{ item.published }}</pubDate>
+    <description>{{ item.summary }}</description>
+  </item>
+{% endfor %}</channel>
+</rss>

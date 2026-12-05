@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Most read - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Most read</h1>
+<ol>{% for story in stories %}<li>{{ story.headline }}: {{ story.views }} views</li>{% endfor %}</ol>
+{% endblock %}

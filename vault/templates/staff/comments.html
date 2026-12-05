@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Comments - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Comments waiting</h1>
+<p>{{ numbers.pending }} waiting, {{ numbers.approved }} approved, {{ numbers.rejected }} rejected.</p>
+{% for comment in waiting %}
+<div class="comment{% if comment.spam %} spam{% endif %}">
+  <p class="meta">{{ comment.name }} on {{ comment.headline }}{% if comment.spam %} (looks like advertising){% endif %}</p>
+  <p>{{ comment.text }}</p>
+  <form method="post" action="{{ url_for('comments.moderate', comment_id=comment.id, action='approve') }}"><button>Approve</button></form>
+  <form method="post" action="{{ url_for('comments.moderate', comment_id=comment.id, action='reject') }}"><button>Reject</button></form>
+</div>
+{% endfor %}
+{% endblock %}

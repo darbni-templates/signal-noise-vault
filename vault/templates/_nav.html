@@ -1,0 +1,13 @@
+<header class="site">
+  <a class="brand" href="{{ url_for('public.home') }}">Harbour Ledger</a>
+  <nav>
+    <a href="{{ url_for('public.section', slug='local') }}">Local</a>
+    <a href="{{ url_for('public.section', slug='business') }}">Business</a>
+    <a href="{{ url_for('public.section', slug='sport') }}">Sport</a>
+    <a href="{{ url_for('public.section', slug='culture') }}">Culture</a>
+    <a href="{{ url_for('public.section', slug='gulf') }}">Gulf</a>
+    <a href="{{ url_for('public.section_list') }}">All sections</a>
+    <a href="{{ url_for('public.search') }}">Search</a>
+    <a href="/print">Print edition</a>
+  </nav>
+</header>

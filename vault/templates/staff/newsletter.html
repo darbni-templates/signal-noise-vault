@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Newsletter - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Newsletter: {{ letter.start.strftime("%d %B") }} to {{ letter.end.strftime("%d %B %Y") }}</h1>
+{% for block in letter.blocks %}
+<h2>{{ block.section }}</h2>
+<ul>{% for story in block.stories %}<li><strong>{{ story.headline }}</strong> ({{ story.views }} views): {{ story.teaser }}</li>{% endfor %}</ul>
+{% else %}
+<p>No views recorded that week.</p>
+{% endfor %}
+<p><a href="?format=text">Plain text for the mailing tool</a></p>
+{% endblock %}

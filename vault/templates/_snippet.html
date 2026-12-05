@@ -1,0 +1,4 @@
+<li class="result">
+  <a href="{{ url_for('public.article', article_id=story.id) }}">{{ story.headline }}</a>
+  <p class="snippet">{{ story.snippet | safe }}</p>
+</li>

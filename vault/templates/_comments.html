@@ -1,0 +1,13 @@
+<section class="comments">
+  <h2>Comments</h2>
+  {% for comment in approved_comments(story.id) %}
+  <div class="comment"><p class="meta">{{ comment.name }}</p><p>{{ comment.text }}</p></div>
+  {% else %}
+  <p>No comments yet.</p>
+  {% endfor %}
+  <form method="post" action="{{ url_for('comments.post_comment', article_id=story.id) }}">
+    <label>Your name <input name="name" maxlength="60"></label>
+    <label>Your comment <textarea name="text" rows="4" maxlength="1000"></textarea></label>
+    <button>Send</button>
+  </form>
+</section>

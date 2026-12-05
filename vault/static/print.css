@@ -1,0 +1,4 @@
+body.print { font-family: "Times New Roman", serif; margin: 1cm; font-size: 10pt; }
+.lead h1 { font-size: 22pt; }
+.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6cm; }
+.column h2 { font-size: 12pt; }

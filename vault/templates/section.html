@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ section.name }} - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>{{ section.name }}</h1>
+<p class="count">{{ page.total }} stories</p>
+{% for story in stories %}
+<article class="card">
+  <h3><a href="{{ url_for('public.article', article_id=story.id) }}">{{ story.headline }}</a></h3>
+  <p class="meta">{{ story.published_at | long_date }} - <a href="{{ url_for('public.author', slug=story.author_slug) }}">{{ story.author_name }}</a></p>
+  <p class="tags">{% for tag in story.tags %}<a href="/tags/{{ tag.slug }}">{{ tag.name }}</a> {% endfor %}</p>
+</article>
+{% endfor %}
+{% set query_prefix = "" %}
+{% include "_pager.html" %}
+{% endblock %}

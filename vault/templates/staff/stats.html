@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Numbers - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>The archive in numbers</h1>
+<p>{{ numbers.stories }} stories, {{ numbers.waiting }} waiting, {{ numbers.corrections }} corrections, {{ numbers.imported }} imported, {{ numbers.indexed_words }} words in the index.</p>
+<table>
+  <tr><th>Section</th><th>Stories</th></tr>
+  {% for row in numbers.sections %}<tr><td>{{ row.name }}</td><td>{{ row.stories }}</td></tr>{% endfor %}
+</table>
+<h2>Per month</h2>
+<ul>{% for row in months %}<li>{{ row.month }}: {{ row.stories }}</li>{% endfor %}</ul>
+{% endblock %}

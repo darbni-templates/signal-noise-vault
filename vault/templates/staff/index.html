@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Staff - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Staff desk</h1>
+<p>Logged in as {{ staff.name }}.</p>
+<h2>Waiting (drafts and embargoes)</h2>
+<ul>
+  {% for story in waiting %}<li><a href="{{ url_for('staff.article', article_id=story.id) }}">{{ story.headline }}</a> ({{ story.status }}{% if story.embargo_until %}, embargo until {{ story.embargo_until }} UTC{% endif %})</li>{% endfor %}
+</ul>
+<h2>Recent corrections</h2>
+<ul>
+  {% for item in recent %}<li>{{ item.headline }}: {{ item.note }} ({{ item.staff_name }})</li>{% endfor %}
+</ul>
+<p><a href="{{ url_for('staff.stats_page') }}">Numbers</a> - <a href="{{ url_for('most_read.most_read_page') }}">Most read</a> - <a href="{{ url_for('comments.queue') }}">Comments</a> - <a href="{{ url_for('reports.newsletter_page') }}">Newsletter</a> - <a href="{{ url_for('reports.export_month') }}">Export (CSV)</a></p>
+{% endblock %}

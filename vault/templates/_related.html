@@ -1,0 +1,8 @@
+{% if related %}
+<aside class="related">
+  <h2>Related stories</h2>
+  <ul>
+    {% for item in related %}<li><a href="{{ url_for('public.article', article_id=item.id) }}">{{ item.headline }}</a></li>{% endfor %}
+  </ul>
+</aside>
+{% endif %}

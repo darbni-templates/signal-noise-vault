@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ author.name }} - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>{{ author.name }}</h1>
+{% if author.bio %}<p class="bio">{{ author.bio }}</p>{% endif %}
+<p class="count">{{ page.total }} stories</p>
+{% for story in stories %}{% include "_article_card.html" %}{% endfor %}
+{% set query_prefix = "" %}
+{% include "_pager.html" %}
+{% endblock %}

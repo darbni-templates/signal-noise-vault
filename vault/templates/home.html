@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Harbour Ledger archive</h1>
+<p>Every story the paper has published since 2019.</p>
+<h2>Latest</h2>
+{% for story in stories %}{% include "_article_card.html" %}{% endfor %}
+{% endblock %}

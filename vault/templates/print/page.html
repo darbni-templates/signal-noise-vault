@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Print edition {{ day }} - Harbour Ledger</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='print.css') }}">
+</head>
+<body class="print">
+  <header><p>Harbour Ledger - print edition - {{ day }}</p></header>
+  {% block print %}{% endblock %}
+</body>
+</html>

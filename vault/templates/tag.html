@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ tag.name }} - {{ site_name }}{% endblock %}
+{% block content %}
+<h1>Stories tagged {{ tag.name }}</h1>
+<p class="count">{{ stories | length }} stories</p>
+{% for story in stories %}{% include "_article_card.html" %}{% endfor %}
+{% endblock %}

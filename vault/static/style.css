@@ -1,0 +1,12 @@
+body { font-family: Georgia, "Times New Roman", serif; margin: 0; color: #1d1d1b; background: #fff; }
+header.site { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 0.8rem 1.5rem; background: #0f2a3d; }
+header.site a { color: #fff; text-decoration: none; }
+.brand { font-weight: bold; font-size: 1.2rem; margin-right: 1rem; }
+main { max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.6; }
+footer { border-top: 1px solid #ddd; padding: 1rem 1.5rem; color: #666; font-size: 0.9rem; }
+.card { border-bottom: 1px solid #eee; padding: 0.5rem 0; }
+.meta, .count, .date { color: #666; font-size: 0.9rem; }
+.snippet mark { background: #fff1a8; }
+.pager { display: flex; gap: 1rem; margin: 1.5rem 0; }
+.related { border-top: 2px solid #0f2a3d; margin-top: 2rem; }
+.error, .flash { color: #9b1c1c; }

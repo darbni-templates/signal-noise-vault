@@ -1,0 +1,9 @@
+<div class="column">
+  {% for story in column %}
+  <article>
+    <h2>{{ story.headline }}</h2>
+    <p class="meta">{{ story.author_name }}</p>
+    {% for paragraph in story.body.split("\n") %}<p>{{ paragraph }}</p>{% endfor %}
+  </article>
+  {% endfor %}
+</div>

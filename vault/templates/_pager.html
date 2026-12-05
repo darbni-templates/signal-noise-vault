@@ -1,0 +1,7 @@
+{% if page.pages > 1 %}
+<nav class="pager">
+  {% if page.has_previous %}<a href="?{{ query_prefix }}page={{ page.number - 1 }}">Newer</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.pages }}</span>
+  {% if page.has_next %}<a href="?{{ query_prefix }}page={{ page.number + 1 }}">Older</a>{% endif %}
+</nav>
+{% endif %}
